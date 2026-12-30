@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block head %}
+<link rel="alternate" type="application/rss+xml" title="RSS" href="{{ get_url(path='blog/rss.xml', trailing_slash=false) }}">
+<link rel="alternate" type="application/atom+xml" title="Atom" href="{{ get_url(path='blog/atom.xml', trailing_slash=false) }}">
+{% endblock head %}
+
+{% block content %}
+<div class="container">
+  {% block main %}{% endblock main %}
+</div>
+{% endblock content %}
+
+{% block footer %}
+<footer class="link-row rss">
+  <ul>
+    <li><a href="{{ get_url(path="blog/rss.xml", trailing_slash=false) }}">RSS</a></li>
+    <li><a href="{{ get_url(path="blog/atom.xml", trailing_slash=false) }}">Atom</a></li>
+  </ul>
+</footer>
+{% endblock footer %}

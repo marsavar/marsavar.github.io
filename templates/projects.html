@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="site-title">Mario Savarese</h1>
+<div class="projects">
+  <ul>
+    {% for project in page.extra.projects %}
+    <li>
+      <a class="project-title" href="{{ project.url }}">{{ project.title }}</a>
+      <p>{{ project.description }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock content %}

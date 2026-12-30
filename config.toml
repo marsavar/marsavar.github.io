@@ -1,0 +1,16 @@
+base_url = "https://www.mariosavarese.com"
+title = "Mario Savarese"
+description = "Mario Savarese's blog"
+author = "Mario Savarese"
+build_search_index = false
+
+taxonomies = [{ name = "tags", feed = true }]
+feed_filenames = ["atom.xml", "rss.xml"]
+
+[markdown.highlighting]
+theme = "github-light"
+
+[extra]
+description = "Mario Savarese's personal website"
+keywords = "Mario,Savarese,software,engineer,guardian,investigations,rust"
+intro_url = "https://raw.githubusercontent.com/marsavar/marsavar/main/README.md"

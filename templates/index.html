@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="site-title">Mario Savarese</h1>
+
+{# The README's headings are GitHub-profile chrome, not part of the intro. #}
+{% set readme = load_data(url=config.extra.intro_url, format="plain") %}
+{% set intro_lines = [line for line in readme | split(pat="\n") if not line is starting_with(pat="#")] %}
+<div class="intro">
+  {{ intro_lines | join(sep="\n") | markdown | safe }}
+</div>
+{% endblock content %}

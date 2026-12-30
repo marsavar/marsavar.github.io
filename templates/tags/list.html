@@ -1,0 +1,14 @@
+{% extends "blog-base.html" %}
+
+{% block main %}
+<h1>Tags</h1>
+<div class="blog-posts">
+  <ul>
+    {% for term in terms %}
+    <li class="individual-blog-post">
+      <a href="{{ term.permalink }}"># {{ term.name }}</a> ({{ term.page_count }})
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock main %}

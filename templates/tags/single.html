@@ -1,0 +1,15 @@
+{% extends "blog-base.html" %}
+
+{% block head %}
+{% set rss_path = "tags/" ~ term.slug ~ "/rss.xml" %}
+{% set atom_path = "tags/" ~ term.slug ~ "/atom.xml" %}
+<link rel="alternate" type="application/rss+xml" title="RSS" href="{{ get_url(path=rss_path, trailing_slash=false) }}">
+<link rel="alternate" type="application/atom+xml" title="Atom" href="{{ get_url(path=atom_path, trailing_slash=false) }}">
+{% endblock head %}
+
+{% block main %}
+<h1># {{ term.name }}</h1>
+<div class="blog-posts">
+  {{ <post_list pages={term.pages} /> }}
+</div>
+{% endblock main %}

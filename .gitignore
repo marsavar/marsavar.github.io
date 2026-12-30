@@ -1,24 +1,6 @@
-# build output
-dist
-blog/public
-public
-src/pages/blog
-
-# dev
-.astro
-
-# dependencies
-node_modules/
-.snowpack/
-
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# environment variables
-.env
-.env.production
-
-# macOS-specific files
+public/
+out/
+dist/
 .DS_Store
+.astro/
+node_modules/

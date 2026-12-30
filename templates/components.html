@@ -1,0 +1,19 @@
+{% component chevron() %}
+<svg width="18px" height="18px" stroke-width="1.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M9 6L15 12L9 18" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+{% endcomponent chevron %}
+
+{% component post_list(pages) %}
+<ul>
+  {% for page in pages %}
+  <li class="individual-blog-post">
+    <div class="post-meta">
+      <span>{{ page.date | date(format="%Y-%m-%d") }}</span>
+      {{ <chevron /> }}
+      <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endcomponent post_list %}

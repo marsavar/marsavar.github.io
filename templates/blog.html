@@ -1,0 +1,12 @@
+{% extends "blog-base.html" %}
+
+{% block main %}
+<h1 class="site-title">Mario Savarese</h1>
+<div class="blog-posts">
+  {% if section.pages | length > 0 %}
+    {{ <post_list pages={section.pages} /> }}
+  {% else %}
+    <p>No posts yet</p>
+  {% endif %}
+</div>
+{% endblock main %}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="/fog32x32.png" type="image/png" />
+  <meta name="description" content="{% block description %}{{ config.extra.description }}{% endblock %}" />
+  <meta name="keywords" content="{{ page?.extra?.keywords or config.extra.keywords }}" />
+  <title>{% block title %}mario savarese{% endblock %}</title>
+  {% block head %}{% endblock %}
+  <script defer data-domain="mariosavarese.com" src="https://plausible.io/js/script.js"></script>
+</head>
+
+<body>
+  {% set path = current_path or "" %}
+  <nav>
+    <ul>
+      <li><a href="{{ get_url(path="/") }}"{% if path == "/" %} class="active"{% endif %}>Home</a></li>
+      <li><a href="{{ get_url(path="blog/", trailing_slash=true) }}"{% if path is starting_with(pat="/blog") or path is starting_with(pat="/tags") %} class="active"{% endif %}>Blog</a></li>
+      <li><a href="{{ get_url(path="projects") }}"{% if path is starting_with(pat="/projects") %} class="active"{% endif %}>Projects</a></li>
+    </ul>
+  </nav>
+
+  {% block content %}{% endblock %}
+
+  {% block footer %}
+  <footer class="link-row">
+    <ul>
+      <li><a href="https://bsky.app/profile/mariosavarese.com">Bluesky</a></li>
+      <li><a href="https://github.com/marsavar">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/mario-savarese-68817b91/">LinkedIn</a></li>
+      <li><a href="https://www.goodreads.com/user/show/12596225-mario">Goodreads</a></li>
+    </ul>
+  </footer>
+  {% endblock %}
+</body>
+</html>
